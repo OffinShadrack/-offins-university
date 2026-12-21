@@ -104,6 +104,17 @@
         <br>
         <br>
         <button type="button" onclick="window.location.href='personal-information.html'">Previous</button>
-        <button type="button" onclick="window.location.href='examination-details.html'">Next</button>
+        <button type="button" onclick="saveAndGo()">Next</button>
     </body>
+    <scrip>
+        function saveAndGo(){
+        var inputs = document.querySelectorAll('input, select, textarea');
+        var data = {};
+        inputs.forEach(function(input){
+        if(input.name) data[input.name] = input.value;
+        });
+        localStorage.setItem('parentsInfo', JSON.Stringify(data));
+        window.location.href = 'examination-details.html';
+    }
+    </scrip>
 </html>
