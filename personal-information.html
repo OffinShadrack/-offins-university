@@ -166,10 +166,21 @@
                     <br>
                     <br>
                     <button type="button" onclick="window.location.href='index.html'">Previous</button>
-                    <button type="button" onclick="window.location.href='parents-guardian.html'">Next</button>
+                    <button type="button" onclick="saveAndGo()">Next</button>
                     <br>
                     <br>
                     <button type="button" onclick="window.location.href='index.html'; return false;">sign out</button>
          </form>
+            <script>
+                function saveAndGo(){
+                    var inputs = document.querySelectorAll('input, select textarea');
+                    var data = {};
+                    inputs.forEach(function(input){
+                      if(input.name) data[input.name] =input.value;
+                    });
+                    localStorage.setItem('personalInfo', JSON.stringify(data));
+                    window.location.href = 'parents-guardian.html';
+                }
+            </script>
         </body>
 </html>
