@@ -201,8 +201,21 @@
                 <br>
                 <br>
                 <button type="button" onclick="window.location.href='upload-documents.html'">Previous</button>
-                <input type="submit" value="submit">
+                <button type="button" onclick="goToSummary()">Submit</button>
             </form>
+            <script>
+                function goToSummary(){
+                    // save all the form data
+                    let inputs = document.querySelectorAll('input, select, textarea');
+                    let data = {};
+                    inputs.forEach(i => {
+                        if(i.name) data[i.name] = i.value;
+                        if(i.id) data[i.id] = i. value;
+                    });
+                    localStorage.setItem('applicationData', JSON.stringify(data));
+                    window.location.href = 'summary.html';
+                }
+            </script>
         </body>
     </head>
 </html>
