@@ -106,15 +106,15 @@
         <button type="button" onclick="window.location.href='personal-information.html'">Previous</button>
         <button type="button" onclick="saveAndGo()">Next</button>
     </body>
-    <scrip>
+    <script>
         function saveAndGo(){
-        var inputs = document.querySelectorAll('input, select, textarea');
+        var inputs = document.querySelectorAll('input, select textarea');
         var data = {};
         inputs.forEach(function(input){
-        if(input.name) data[input.name] = input.value;
+        if(input.name) data[input.name] =input.value;
         });
-        localStorage.setItem('parentsInfo', JSON.Stringify(data));
+        localStorage.setItem('parentsInfo', JSON.stringify(data));
         window.location.href = 'examination-details.html';
-    }
-    </scrip>
+        }
+</script>
 </html>
