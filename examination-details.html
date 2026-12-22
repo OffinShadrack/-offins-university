@@ -902,7 +902,18 @@
             <br>
             <br>
             <button type="button" onclick="window.location.href='parents-guardian.html'">Previous</button>
-            <button type="button" onclick="window.location.href='upload-documents.html'">Next</button>
+            <button type="button" onclick=
         </forms>
+        <script>
+                function saveAndGo(){
+                    var inputs = document.querySelectorAll('input, select textarea');
+                    var data = {};
+                    inputs.forEach(function(input){
+                      if(input.name) data[input.name] =input.value;
+                    });
+                    localStorage.setItem('examinationInfo', JSON.stringify(data));
+                    window.location.href = 'upload-documents.html';
+                }
+            </script>
     </body>
 </html>
