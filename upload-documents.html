@@ -41,7 +41,18 @@
         <br>
         <br>
         <button type="button" onclick="window.location.href='examination-details.html'">Previous</button>
-        <button type="button" onclick="window.location.href='programmes.html'">Next</button>
+        <button type="button" onclick="SaveAndGo()">Next</button>
      </form>
+        <script>
+                function saveAndGo(){
+                    var inputs = document.querySelectorAll('input, select textarea');
+                    var data = {};
+                    inputs.forEach(function(input){
+                      if(input.name) data[input.name] =input.value;
+                    });
+                    localStorage.setItem('documentsInfo', JSON.stringify(data));
+                    window.location.href = 'programmes.html';
+                }
+            </script>
     </body>
 </html>
