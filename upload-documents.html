@@ -45,7 +45,7 @@
      </form>
     <script>
         function saveAndGo(){
-                var inputs = document.querySelectorAll('input, select textarea');
+                var inputs = document.querySelectorAll('input, select, textarea');
                 var data = {};
                 inputs.forEach(function(input){
                 if(input.name) data[input.name] =input.value;
