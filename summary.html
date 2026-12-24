@@ -5,7 +5,7 @@
 <style>
 body{font-family:Arial;padding:20px}
 table{width:100%;border-collapse:collapse;margin-bottom:20px}
-td{border:1px solid #ccc;padding:8px}
+td{border:1px solid #ccc;padding:8px;width:50%}
 h3{background:#eee;padding:8px}
 button{padding:10px 20px}
 @media print{button{display:none}}
@@ -17,20 +17,24 @@ button{padding:10px 20px}
 <button onclick="window.print()">Print</button>
 
 <script>
-let box = document.getElementById("box");
+let html = "";
 let sections = ["personalInfo","parentsInfo","examinationInfo","applicationData","documentsInfo"];
 
 sections.forEach(function(name){
   let data = localStorage.getItem(name);
   if(!data) return;
   let obj = JSON.parse(data);
-  box.innerHTML += "<h3>" + name + "</h3><table>";
+
+  html += "<h3>" + name + "</h3>";
+  html += "<table>";
   for(let key in obj){
     if(key.startsWith("_")) continue;
-    box.innerHTML += "<tr><td><b>"+key+"</b></td><td>"+obj[key]+"</td></tr>";
+    html += "<tr><td><b>" + key + "</b></td><td>" + obj[key] + "</td></tr>";
   }
-  box.innerHTML += "</table>";
+  html += "</table>";
 });
+
+document.getElementById("box").innerHTML = html;
 </script>
 </body>
 </html>
