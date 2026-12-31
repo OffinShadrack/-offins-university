@@ -204,15 +204,37 @@
                 <button type="button" onclick="goToSummary()">Submit</button>
             </form>
             <script>
-                function goToSummary(){
-                    // save all the form data
+                async function goToSummary(){
                     let inputs = document.querySelectorAll('input, select, textarea');
                     let data = {};
                     inputs.forEach(i => {
-                        if(i.name) data[i.name] = i.value;
-                        if(i.id) data[i.id] = i. value;
+                        if(i.type === 'radio' || i.type === 'checkbox'){
+                            if(i.checked && i.name) data[i.name] = i.value;
+                        }
                     });
-                    localStorage.setItem('applicationData', JSON.stringify(data));
+                    let allData = {};
+                    for (let k = 0; k < localStorage.lenght; k++){
+                        let key = localStorage.key(k);
+                        try {
+                            let saved = JSON.parse(localStorage.getItem(key));
+                            if(saved && typeof saved === 'object') Object.assign(allData), saved);
+                            else allData[key] = localStorage.getItem(key);
+                        }
+                    }
+                    Object.assign(allData, data);
+                    localStorage.setItem('applicationData', JSON.stringify(allData));
+
+                    try {
+                        await fetch('https://formspree.io/f/mgaydblz', {
+                            method: {'POST',
+                            headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+                            body: JSON.stringify(allData)
+                                    });
+                    }catch (e) { 
+                        alert('Email could not be sent. check your internet and again.');
+                        return;
+                    }
+
                     window.location.href = 'summary.html';
                 }
             </script>
