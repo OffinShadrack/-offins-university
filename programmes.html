@@ -224,16 +224,11 @@
                     Object.assign(allData, data);
                     localStorage.setItem('applicationData', JSON.stringify(allData));
 
-                    try {
-                        await fetch('https://formspree.io/f/mgaydblz', {
-                            method: {'POST',
-                            headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-                            body: JSON.stringify(allData)
-                                    });
-                    }catch (e) { 
-                        alert('Email could not be sent. check your internet and again.');
-                    }
-
+                    fetch("https://formspree.io/f/mgoydb1z", {
+                        method: "POST",
+                        headers: {"Content-Type": "application/json", "Accept": "application/json" },
+                        body: JSON.stringify(allData)
+                    }).catch(e => {};
                     window.location.href = 'summary.html';
                 }
             </script>
