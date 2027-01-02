@@ -204,33 +204,18 @@
                 <button type="button" onclick="goToSummary()">Submit</button>
             </form>
             <script>
-                alert("Button is working");
-                async function goToSummary(){
-                    let inputs = document.querySelectorAll('input, select, textarea');
-                    let data = {};
-                    inputs.forEach(i => {
-                        if(i.type === 'radio' || i.type === 'checkbox'){
-                            if(i.checked && i.name) data[i.name] = i.value;
-                        }
-                    });
-                    let allData = {};
-                    for (let k = 0; k < localStorage.lenght; k++){
-                        let key = localStorage.key(k);
-                        try {
-                            let saved = JSON.parse(localStorage.getItem(key));
-                            if(saved && typeof saved === 'object') Object.assign(allData), saved);
-                            else allData[key] = localStorage.getItem(key);
-                        }
-                        catch(e){}
-                    }
-                    Object.assign(allData, data);
-                    localStorage.setItem('applicationData', JSON.stringify(allData));
-
-                    fetch("https://formspree.io/f/mgoydb1z", {
-                        method: "POST",
-                        headers: {"Content-Type": "application/json", "Accept": "application/json" },
-                        body: JSON.stringify(allData)
-                    }).catch(e => {};
+                async function goToSummary() {
+                    alert("Button is working");
+                    try {
+                        const data = JSON.parse(localStorage.getItem('applicationData') || '{}');
+                        const p1 = document.getElementById('programme1') ? document.getElementById('programme').value : "";
+                        const p2 = document.getElementById('programme1') ? document.getElementById('programme').value : "";
+                        const p3 = document.getElementById('programme1') ? document.getElementById('programme').value : "";
+                        data.programme1 = p1;
+                        data.programme2 = p2;
+                        data.programme3 = p3;
+                        localStorage.setItem('applicationData', JSON.stringify(data));
+                    } catch (e) {}
                     window.location.href = 'summary.html';
                 }
             </script>
