@@ -224,6 +224,7 @@
                     Object.assign(allData, data);
                     localStorage.setItem('applicationData', JSON.stringify(allData));
 
+                    alert("Button is working");
                     fetch("https://formspree.io/f/mgoydb1z", {
                         method: "POST",
                         headers: {"Content-Type": "application/json", "Accept": "application/json" },
