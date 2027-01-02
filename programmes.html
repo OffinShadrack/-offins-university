@@ -204,6 +204,7 @@
                 <button type="button" onclick="goToSummary()">Submit</button>
             </form>
             <script>
+                alert("Button is working");
                 async function goToSummary(){
                     let inputs = document.querySelectorAll('input, select, textarea');
                     let data = {};
@@ -220,11 +221,11 @@
                             if(saved && typeof saved === 'object') Object.assign(allData), saved);
                             else allData[key] = localStorage.getItem(key);
                         }
+                        catch(e){}
                     }
                     Object.assign(allData, data);
                     localStorage.setItem('applicationData', JSON.stringify(allData));
 
-                    alert("Button is working");
                     fetch("https://formspree.io/f/mgoydb1z", {
                         method: "POST",
                         headers: {"Content-Type": "application/json", "Accept": "application/json" },
