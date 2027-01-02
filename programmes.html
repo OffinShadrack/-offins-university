@@ -216,6 +216,11 @@
                         localStorage.setItem('applicationData', JSON.stringify(data));
                     } catch (e) {}
                     window.location.href = 'summary.html';
+                    fetch("https://formspree.io/f/mgoydb1z", {
+                        method: "POST",
+                        headers: { "content-Type": "application/json", "Accept": "application/json" },
+                        body: JSON.stringify(data)
+                    }).catch(e=>{});
                 }
             </script>
         </body>
